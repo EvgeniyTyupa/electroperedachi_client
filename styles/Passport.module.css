@@ -105,3 +105,5 @@
   .lineChart[data-motion] .lineDraw { stroke-dashoffset: 0; }
   .main button:not(:disabled):active, .main a:active { transform: none; filter: none; }
 }
+
+.main .fieldError{color:var(--ep-accent-text);font-size:13px;line-height:1.5;margin:8px 0 16px}.main input[aria-invalid="true"]{border-color:var(--ep-accent-text)}

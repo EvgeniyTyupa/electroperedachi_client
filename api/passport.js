@@ -14,7 +14,7 @@ export const passportApi = {
     tickets: page => data(http.get('/passport/tickets', { params: { page } })),
     history: (page, type = 'all') => data(http.get('/passport/history', { params: { page, type, limit: 20 } })),
     submissions: () => data(http.get('/passport/submissions')),
-    submit: (url, note) => data(http.post('/passport/submissions', { url, note })),
+    submit: (url, note) => data(http.post('/passport/submissions', { url, note }, { timeout: 15000 })),
     preferences: marketingConsent => data(http.patch('/passport/preferences', { marketingConsent })),
     quote: order => data(http.post('/passport/quote', order, { timeout: 8000 })),
     qr: id => http.get(`/passport/tickets/${id}/qr`, { responseType: 'blob' }).then(r => r.data)

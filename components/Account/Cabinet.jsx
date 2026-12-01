@@ -46,6 +46,8 @@ export default function Cabinet() {
     const [tickets, setTickets] = useState([]), [entries, setEntries] = useState([]), [submissions, setSubmissions] = useState([]), [page, setPage] = useState(1), [total, setTotal] = useState(0), [loading, setLoading] = useState(false), [filter, setFilter] = useState('all'), [qr, setQr] = useState(null)
     const [url, setUrl] = useState(''), [note, setNote] = useState(''), [pct, setPct] = useState(30), [typeId, setTypeId] = useState(''), [quote, setQuote] = useState(null), [quoting, setQuoting] = useState(false), [quoteError, setQuoteError] = useState('')
     const [selected, setSelected] = useState([]), [form, setForm] = useState('був'), [story, setStory] = useState(null), [storyLoading, setStoryLoading] = useState(false), [storyError, setStoryError] = useState(false), [storyAttempt, setStoryAttempt] = useState(0)
+    const [contentUrlError, setContentUrlError] = useState(''), [contentError, setContentError] = useState(''), [contentSubmitted, setContentSubmitted] = useState(false)
+    const contentUrlRef = useRef(null)
     const actionBusy = useRef(false), selectionStarted = useRef(false)
     const motionScope = account?.user.id || 'guest'
     const pageEntrance = useAccountEntrance(`${motionScope}:screen:${screen}`, !!account)
@@ -138,6 +140,28 @@ export default function Cabinet() {
         actionBusy.current = true; setBusy(true); setError(''); setNotice('')
         try { await fn() } catch (e) { if (e.response?.status === 401 && account) expired(); else setError(message(e)) } finally { actionBusy.current = false; setBusy(false) }
     }
+    async function submitContent(e) {
+        e.preventDefault()
+        if (actionBusy.current) return
+        setContentUrlError(''); setContentError(''); setContentSubmitted(false)
+        const value = url.trim()
+        let valid = false
+        try {
+            const u = new URL(value)
+            valid = u.protocol === 'https:' && ['instagram.com', 'www.instagram.com'].includes(u.hostname) && !u.port && !u.username && !u.password && /^\/(p|reel)\/[A-Za-z0-9_-]+\/?$/.test(u.pathname)
+        } catch (_) {}
+        if (!valid) { setContentUrlError(t.invalidUrl); contentUrlRef.current?.focus(); return }
+        actionBusy.current = true; setBusy(true)
+        try {
+            const result = await api.submit(value, note)
+            setSubmissions(items => [result.submission, ...items])
+            setUrl(''); setNote(''); setContentSubmitted(true)
+        } catch (e) {
+            if (e.response?.status === 401) expired()
+            else if (/Instagram|public Instagram/i.test(e.response?.data?.message || '')) { setContentUrlError(t.invalidUrl); contentUrlRef.current?.focus() }
+            else setContentError(message(e))
+        } finally { actionBusy.current = false; setBusy(false) }
+    }
     async function requestCode() { await api.requestCode(email.trim()); setSent(true); setCode(''); setResendAt(Date.now() + 60000); setNotice(t.sent) }
     const balance = account?.wallet.available || 0, rules = account?.rules, level = summary?.level
     const levelName = level ? en ? level.nameEn : level.name : ''
@@ -189,7 +213,16 @@ export default function Cabinet() {
             <div className={s.eyebrow}>BURN ENERGY</div><div className={s.titleRow}><h1>{t.exchange}</h1><span className={s.energyPill}><Icon name="exchange" />{num(balance)} E</span></div><Card>{eventImage && <img className={s.exchangePoster} src={eventImage} alt="" />}<h2>{t.ticketDiscount}</h2><p>{next?.title || t.noNext}</p>{ticketType ? <><label htmlFor="ep-ticket-type">{t.ticketType}</label><select id="ep-ticket-type" value={ticketType._id} onChange={e => setTypeId(e.target.value)}>{next.ticketTypes.map(type => <option key={type._id} value={type._id}>{type.name} · {num(type.price)} ₴</option>)}</select><p>{t.chooseEnergy}</p><div className={s.segments}>{[10, 20, 30].map(value => <button key={value} aria-pressed={pct === value} disabled={!rules.enabled || value > rules.maxRedemptionPercent || Math.floor(Number(ticketType.price) * value / rules.pointValueKopecks) > balance} onClick={() => setPct(value)}>−{value}%</button>)}</div><div className={s.calculation}><div><span>{t.ticketPrice}</span><b>{money(Number(ticketType.price) * 100)}</b></div><div><span>{t.burn}</span><b className={s.accent}><AnimatedNumber value={quote ? requiredPoints : null} format={value => `−${num(value)} E`} scope={`${motionScope}:exchange:burn`} duration={300} /></b></div><div><strong>{t.pay}</strong><b><AnimatedNumber value={quote?.payableKopecks ?? null} format={money} scope={`${motionScope}:exchange:pay`} duration={300} /></b></div><div><span>{t.return}</span><b className={s.volt}><AnimatedNumber value={quote?.earnedPoints ?? null} format={value => `+${num(value)} E`} scope={`${motionScope}:exchange:earn`} duration={300} /></b></div></div>{quoting && <p role="status">{t.loading}</p>}{quoteError && <p role="alert">{quoteError}</p>}{!rules.enabled ? <p>{t.rulesOff}</p> : !canApply && !quoting && <p>{t.insufficient}</p>}{canApply ? <Link className={s.primary} href={`${eventLink}?energyPercent=${pct}`}>{t.applyBuy}<Icon name="arrow" /></Link> : <button className={s.primary} disabled>{t.applyBuy}</button>}</> : <p>{t.noSale}</p>}</Card><Card><div className={s.eyebrow}>{t.soon}</div><h2>{t.merchTitle}</h2><p>{t.merchBody}</p></Card><Card><h2>{t.exchangeRules}</h2><p>01 · {rules.maxRedemptionPercent}% {t.discount}</p><p>02 · 1 E = {money(rules.pointValueKopecks)}</p><p>03 · {t.freeRule}</p><p>{t.earnedByPurchase}</p></Card>
         </>}
         {screen === 'content' && <>
-            <div className={s.eyebrow}>CREATE ENERGY</div><h1>{t.contentTitle}</h1><p className={s.intro}>{t.contentBody}</p><Card><ol className={s.steps}>{t.steps.map(step => <li key={step}>{step}</li>)}</ol></Card><Card><form onSubmit={e => { e.preventDefault(); let valid = false; try { const u = new URL(url); valid = u.protocol === 'https:' && ['instagram.com', 'www.instagram.com'].includes(u.hostname) && !u.port && !u.username && !u.password && /^\/(p|reel)\/[A-Za-z0-9_-]+\/?$/.test(u.pathname) } catch (_) {} if (!valid) { setError(t.invalidUrl); return } run(async () => { await api.submit(url, note); setSubmissions((await api.submissions()).submissions); setUrl(''); setNote(''); setNotice(t.submitted) }) }}><label htmlFor="ep-url">{t.url}</label><input id="ep-url" type="url" required placeholder="https://www.instagram.com/reel/…" value={url} onChange={e => setUrl(e.target.value)} /><label htmlFor="ep-note">{t.note}</label><textarea id="ep-note" maxLength={500} value={note} onChange={e => setNote(e.target.value)} /><button className={s.primary} disabled={busy}>{busy ? t.loading : t.submit}</button></form></Card><h2>{t.myContent}</h2><Card>{!submissions.length && <p>{loading ? t.loading : t.empty}</p>}{submissions.map(item => <div className={s.row} key={item._id}><div><a href={item.url} target="_blank" rel="noopener noreferrer">Instagram ↗</a><p>{date(item.createdAt)} · {t[item.status]}</p>{item.reason && <p>{item.reason}</p>}</div>{item.status === 'approved' && <b className={s.volt}>+{num(item.points)} E</b>}</div>)}</Card>
+            <div className={s.eyebrow}>CREATE ENERGY</div><h1>{t.contentTitle}</h1><p className={s.intro}>{t.contentBody}</p><Card><ol className={s.steps}>{t.steps.map(step => <li key={step}>{step}</li>)}</ol></Card><Card><form onSubmit={submitContent} noValidate>
+                <label htmlFor="ep-url">{t.url}</label>
+                <input ref={contentUrlRef} id="ep-url" type="url" required placeholder="https://www.instagram.com/reel/…" value={url} disabled={busy} aria-invalid={!!contentUrlError} aria-describedby={contentUrlError ? 'ep-url-hint ep-url-error' : 'ep-url-hint'} onChange={e => { setUrl(e.target.value); setContentUrlError(''); setContentError(''); setContentSubmitted(false) }} />
+                <p id="ep-url-hint" className={s.caption}>{t.contentUrlHint}</p>
+                {contentUrlError && <p id="ep-url-error" className={s.fieldError} role="alert">{contentUrlError}</p>}
+                <label htmlFor="ep-note">{t.note}</label><textarea id="ep-note" maxLength={500} value={note} disabled={busy} onChange={e => setNote(e.target.value)} />
+                {contentError && <p className={s.fieldError} role="alert">{contentError}</p>}
+                {contentSubmitted && <p role="status">{t.submitted}</p>}
+                <button className={s.primary} disabled={busy}>{busy ? t.loading : t.submit}</button>
+            </form></Card><h2>{t.myContent}</h2><Card>{!submissions.length && <p>{loading ? t.loading : t.empty}</p>}{submissions.map(item => <div className={s.row} key={item._id}><div><a href={item.url} target="_blank" rel="noopener noreferrer">Instagram ↗</a><p>{date(item.createdAt)} · {t[item.status]}</p>{item.reason && <p>{item.reason}</p>}</div>{item.status === 'approved' && <b className={s.volt}>+{num(item.points)} E</b>}</div>)}</Card>
         </>}
         {screen === 'history' && <>
             <Link href={href('home')} className={s.back}><Icon name="back" />{t.home}</Link><h1>{t.history}</h1><Card><div className={s.eyebrow}>{t.balanceHistory}</div><LineChart points={summary?.balanceLine} label={t.balanceHistory} scope={`${motionScope}:history:line`} />{!summary?.balanceLine.length && <p>{summary ? t.empty : t.loading}</p>}</Card><div className={s.segments}>{[['all', t.all], ['earn', t.earned], ['burn', t.spent]].map(([value, label]) => <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>)}</div><Card>{entries.map(entry => <div className={s.row} key={entry._id}><div><b>{entry.kind === 'content' ? t.contentReward : t[entry.kind] || entry.kind}</b><p>{date(entry.sourceDate || entry.createdAt)}</p>{entry.kind === 'adjustment' && entry.reason && <p>{entry.reason}</p>}</div><strong className={entry.points > 0 ? s.volt : ''}>{entry.points > 0 ? '+' : ''}{num(entry.points)} E</strong></div>)}{!entries.length && <p>{loading ? t.loading : t.empty}</p>}</Card>{entries.length < total && <button className={s.wide} disabled={loading} onClick={() => setPage(page + 1)}>{t.more}</button>}
