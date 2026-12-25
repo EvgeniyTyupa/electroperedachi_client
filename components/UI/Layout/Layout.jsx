@@ -16,6 +16,7 @@ const Layout = (props) => {
 
     const router = useRouter()
 
+    const standaloneLanding = router.pathname === "/events/techno-fashion-ii"
     const account = router.pathname === "/account" || router.pathname.startsWith("/account/")
     const eventLanding = router.pathname.startsWith("/events/")
     const themed = !eventLanding && !router.pathname.startsWith(routes.thankyou) && !router.pathname.startsWith("/qrReader")
@@ -23,7 +24,7 @@ const Layout = (props) => {
 
     return (
         <Wrapper {...(themed ? { className: "site-theme" } : {})}>
-            <Navbar themed={themed} />
+            {!standaloneLanding && <Navbar themed={themed} />}
             {!account && isFetchingContext && <Preloader />}
             <main
                 className={cx(
@@ -35,8 +36,8 @@ const Layout = (props) => {
             >
                 {children}
             </main>
-            {!account && <StatusMessage />}
-            {(!account && router.pathname !== "/events/circus" && router.pathname !== "/events/cyberpunk") && (
+            {!account && !standaloneLanding && <StatusMessage />}
+            {(!standaloneLanding && !account && router.pathname !== "/events/circus" && router.pathname !== "/events/cyberpunk") && (
                 <Footer />
             )}
         </Wrapper>
