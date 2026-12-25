@@ -1,4 +1,5 @@
 import Head from "next/head"
+import { legalEntityValues } from "../utils/legalEntity"
 import { useIntl } from "react-intl"
 import Container from "../components/UI/Container/Container"
 import Header from "../components/UI/Text/Header/Header"
@@ -29,7 +30,7 @@ const TermsOfUsePage = () => {
                         <p><strong>{intl.formatMessage({ id: "terms.1.4.bold" })}</strong>{intl.formatMessage({ id: "terms.1.4" })} <a href="mailto:electroperedachi@gmail.com">electroperedachi@gmail.com</a></p>
                         <p><strong>{intl.formatMessage({ id: "terms.1.5.bold" })}</strong>{intl.formatMessage({ id: "terms.1.5" })}</p>
                         <p><strong>{intl.formatMessage({ id: "terms.1.6.bold" })}</strong>{intl.formatMessage({ id: "terms.1.6" })}</p>
-                        <p><strong>{intl.formatMessage({ id: "terms.1.7.bold" })}</strong>{intl.formatMessage({ id: "terms.1.7.1" })}</p>
+                        <p><strong>{intl.formatMessage({ id: "terms.1.7.bold" })}</strong>{intl.formatMessage({ id: "terms.1.7.1" }, legalEntityValues(intl.locale))}</p>
                         <p><strong>{intl.formatMessage({ id: "terms.1.8.bold" })}</strong>{intl.formatMessage({ id: "terms.1.8" })}</p>
                         <p><strong>{intl.formatMessage({ id: "terms.1.9.bold" })}</strong>{intl.formatMessage({ id: "terms.1.9" })}</p>
                     </div>

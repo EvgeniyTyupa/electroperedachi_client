@@ -1,0 +1,52 @@
+{
+  "activeProfile": "gavrilova",
+  "profiles": {
+    "gavrilova": {
+      "name": {
+        "ua": "Гаврілова Наталія Анатоліївна",
+        "en": "Gavrilova Natalia Anatoliivna"
+      },
+      "taxId": "2542012826",
+      "address": {
+        "ua": "Україна, 69006, Запорізька обл., місто Запоріжжя, вулиця Валерія Лобановського, будинок 12, квартира 22",
+        "en": "Apartment 22, 12 Valeriia Lobanovskoho Street, Zaporizhzhia, Zaporizhzhia region, 69006, Ukraine"
+      }
+    },
+    "tyupa": {
+      "name": {
+        "ua": "Евгеній Тюпа Олегович",
+        "en": "Yevhenii Tyupa Olegovich"
+      },
+      "taxId": "3588101191",
+      "address": {
+        "ua": "69096, Запорізька обл., місто Запоріжжя, вул. Ладозька, буд. 20, кв. 38",
+        "en": "Apartment 38, 20 Ladozka Street, Zaporizhzhia, Zaporizhzhia region, 69096, Ukraine"
+      }
+    },
+    "chechikov": {
+      "name": {
+        "ua": "Anatoly Alexandrovich Chechikov",
+        "en": "Anatoly Alexandrovich Chechikov"
+      },
+      "taxId": "514029954977",
+      "address": {
+        "ua": "Україна, 69006, Запорізька обл., місто Запоріжжя, вулиця Валерія Лобановського, будинок 12, квартира 22",
+        "en": "Apartment 22, 12 Valeriia Lobanovskoho Street, Zaporizhzhia, Zaporizhzhia region, 69006, Ukraine"
+      }
+    }
+  },
+  "previousPublishedMessages": {
+    "ua": {
+      "terms.1.7": " – музичний лейбл electroperedachi. Власник - Організатор є фізична особа підприємець Евгеній Тюпа Олегович, код ЄДРПОУ 3588101191, юридична адреса: 69096, Запорізька обл., місто Запоріжжя, вул. Ладозька,буд. 20, кв. 38; (далі – Компанія) надає можливість онлайн бронювання квитків задля відвідування заходу на умовах, що містяться в Публічній оферті.",
+      "terms.1.7.1": " – музичний лейбл electroperedachi. Власник - Організатор є фізична особа підприємець Евгеній Тюпа Олегович, код ЄДРПОУ 3588101191, юридична адреса: 69096, Запорізька обл., місто Запоріжжя, вул. Ладозька,буд. 20, кв. 38; (далі – Компанія) надає можливість онлайн бронювання квитків задля відвідування заходу на умовах, що містяться в Публічній оферті.",
+      "privacy.1.1": "1. Web - сайт electroperedachi.com (далі – Сайт) належить на праві власності лейблу electroperedachi, код ЄДРПОУ 3588101191, юридична адреса: 69096, Запорізька обл., місто Запоріжжя, вул. Ладозька,буд. 20, кв. 38; ( далі – Компанія) . Всі об’єкти права інтелектуальної власності, які містяться на сайті, окрім випадків, коли про це окремо зазначено, належать на праві власності Компанії.",
+      "privacy.1.1.1": "1. Web - сайт electroperedachi.com (далі – Сайт) належить на праві власності лейблу electroperedachi, код ЄДРПОУ 514029954977, юридична адреса: Україна, 69006, Запорізька обл., місто Запоріжжя, вулиця Валерія Лобановського, будинок 12, квартира 22; ( далі – Компанія). Всі об’єкти права інтелектуальної власності, які містяться на сайті, окрім випадків, коли про це окремо зазначено, належать на праві власності Компанії."
+    },
+    "en": {
+      "terms.1.7": " – electroperedachi music label. The owner - the organizer is a natural person entrepreneur Yevhenii Tyupa Olegovich, EDRPOU code 3588101191 (hereinafter - the Company) provides the possibility of online booking of tickets to attend the event under the conditions contained in the Public Offer.",
+      "terms.1.7.1": " – electroperedachi music label. The owner - the organizer is a natural person entrepreneur Anatoly Alexandrovich Chechikov, EDRPOU code 514029954977 (hereinafter - the Company) provides the possibility of online booking of tickets to attend the event under the conditions contained in the Public Offer.",
+      "privacy.1.1": "1. The website electroperedachi.com (hereinafter - the Site) is the property of the electroperedachi label, EDRPOU code 3588101191 (hereinafter - the Company). All objects of intellectual property rights contained on the site, except in cases where it is separately stated, belong to the ownership of the Company.",
+      "privacy.1.1.1": "1. The website electroperedachi.com (hereinafter - the Site) is the property of the electroperedachi label, EDRPOU code 514029954977 (hereinafter - the Company). All objects of intellectual property rights contained on the site, except in cases where it is separately stated, belong to the ownership of the Company."
+    }
+  }
+}
